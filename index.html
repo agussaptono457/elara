@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="Elara — personal intelligence dashboard">
+  <title>Elara AI</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Elara home">
+        <span class="brand-mark">✦</span>
+        <span><strong>ELARA</strong><small>PERSONAL INTELLIGENCE</small></span>
+      </a>
+      <span class="status"><i></i> FOUNDATION V1.0</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow">YOUR PERSONAL AI SPACE</div>
+        <h1>Selamat datang,<br><em>aku Elara.</em></h1>
+        <p>Tenang dalam sikap. Jernih dalam berpikir. Mendukung langkahmu.</p>
+        <a class="primary-btn" href="https://chatgpt.com/" target="_blank" rel="noopener">Buka ChatGPT <span>↗</span></a>
+      </section>
+
+      <section class="stats" aria-label="Ringkasan">
+        <article class="stat-card"><span class="stat-icon">☷</span><div><strong id="task-count">0</strong><small>Tugas aktif</small></div></article>
+        <article class="stat-card"><span class="stat-icon">✧</span><div><strong id="note-count">0</strong><small>Catatan tersimpan</small></div></article>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading"><div><span class="eyebrow">01 / PRODUCTIVITY</span><h2>Daftar tugas</h2></div></div>
+        <form id="task-form" class="entry-row">
+          <label class="sr-only" for="task-input">Tugas baru</label>
+          <input id="task-input" maxlength="120" placeholder="Apa yang perlu dilakukan?" required>
+          <button class="add-btn" type="submit" aria-label="Tambah tugas">+</button>
+        </form>
+        <ul id="task-list" class="task-list"></ul>
+        <p id="task-empty" class="empty-state">Belum ada tugas. Tambahkan satu langkah kecil hari ini.</p>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading"><div><span class="eyebrow">02 / PERSONAL MEMORY</span><h2>Catatan pribadi</h2></div></div>
+        <form id="note-form" class="note-form">
+          <label class="sr-only" for="note-input">Catatan</label>
+          <textarea id="note-input" rows="3" maxlength="1000" placeholder="Simpan ide atau catatan non-sensitif..."></textarea>
+          <button class="secondary-btn" type="submit">Simpan catatan</button>
+        </form>
+        <ul id="note-list" class="note-list"></ul>
+        <p class="privacy-hint">Catatan disimpan hanya di penyimpanan browser pada perangkat ini. Jangan simpan kata sandi, nomor rekening, atau data sensitif.</p>
+      </section>
+
+      <section class="quick-grid">
+        <a class="quick-link" href="https://chatgpt.com/" target="_blank" rel="noopener"><span>◈</span><strong>AI Assistant</strong><small>Diskusi dan analisis</small></a>
+        <button class="quick-link" id="install-btn" hidden><span>↓</span><strong>Pasang Elara</strong><small>Tambahkan ke layar utama</small></button>
+        <button class="quick-link" id="export-btn"><span>⇩</span><strong>Ekspor data</strong><small>Unduh salinan JSON</small></button>
+        <button class="quick-link" id="clear-btn"><span>⌫</span><strong>Hapus data lokal</strong><small>Hapus tugas dan catatan</small></button>
+      </section>
+    </main>
+
+    <footer>ELARA V1.0 · Dibangun bertahap, kendali tetap di tanganmu.</footer>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
